@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% extends "shop/base.html" %}
+
+{% block title %}Order Success{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <div class="card shadow p-5 border-0 rounded-3 bg-white">
+        <div class="mb-4">
+            <h1 class="display-1 text-success">✅</h1>
+        </div>
+        <h1 class="fw-bold text-dark">Thank You!</h1>
+        <p class="fs-4 text-muted">Your order has been placed successfully.</p>
+        
+        <div class="bg-light p-3 rounded my-4 d-inline-block border">
+            <h5 class="m-0">Order ID: <span class="text-primary">#{{ order.id }}</span></h5>
+        </div>
+        
+        <p class="text-muted mb-4">We have received your order and are processing it.</p>
+        
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a href="/" class="btn btn-primary btn-lg px-5 fw-bold shadow-sm">Continue Shopping</a>
+            <a href="{% url 'orders:user_orders' %}" class="btn btn-outline-secondary btn-lg px-5 fw-bold">My Orders</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+</body>
+</html>
